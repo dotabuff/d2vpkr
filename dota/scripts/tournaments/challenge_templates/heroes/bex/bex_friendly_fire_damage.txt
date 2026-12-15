@@ -1,0 +1,46 @@
+"bex_friendly_fire_damage"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_FriendlyFireDamage"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_FriendlyFireDamage"
+	"image"				"images/spellicons/bex_madness.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"bex_killeater"
+			{
+				"event"					"kill_eater"
+				"caster"				"!hero"
+				"kill_eater_event"		"880"
+				"storage"
+				{
+					"1"
+					{
+						"key"			"value"
+						"aggregator"	"sum"
+					}
+				}
+			}
+		}
+		"progress_stored_in"	"1"
+		"post_tests"
+		{
+			"test_friendly_fire_damage"
+			{
+				"storage"		"1"
+				"compare"		">="
+				"amount"		"<friendly_fire_damage>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<friendly_fire_damage>"
+		{
+			"format"		"int"
+			"index"			"0"
+		}
+	}
+}

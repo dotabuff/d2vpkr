@@ -1,0 +1,48 @@
+"bex_madness_kills"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_MadnessKills"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_MadnessKills"
+	"image"				"images/spellicons/bex_madness.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"bex_killeater"
+			{
+				"event"					"kill_eater"
+				"caster"				"!hero"
+				"kill_eater_event"		"883"
+			}
+		}
+		"postmatch_increments"
+		{
+			"storage"
+			{
+				"1"
+				{
+					"aggregator"		"increment"
+				}
+			}
+		}
+		"progress_stored_in"	"1"
+		"post_tests"
+		{
+			"test_madness_kills"
+			{
+				"storage"		"1"
+				"compare"		">="
+				"amount"		"<madness_kills>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<madness_kills>"
+		{
+			"format"		"int"
+			"index"			"0"
+		}
+	}
+}

@@ -1,0 +1,48 @@
+"bex_kills_during_howling_mass"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_KillsDuringHowlingMass"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_KillsDuringHowlingMass"
+	"image"				"images/spellicons/bex_howling_mass.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"bex_killeater"
+			{
+				"event"					"kill_eater"
+				"caster"				"!hero"
+				"kill_eater_event"		"879"
+			}
+		}
+		"postmatch_increments"
+		{
+			"storage"
+			{
+				"1"
+				{
+					"aggregator"		"increment"
+				}
+			}
+		}
+		"progress_stored_in"	"1"
+		"post_tests"
+		{
+			"test_howling_mass_kills"
+			{
+				"storage"		"1"
+				"compare"		">="
+				"amount"		"<howling_mass_kills>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<howling_mass_kills>"
+		{
+			"format"		"int"
+			"index"			"0"
+		}
+	}
+}

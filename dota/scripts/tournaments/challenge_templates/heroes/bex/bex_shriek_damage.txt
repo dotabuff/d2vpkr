@@ -1,0 +1,48 @@
+"bex_shriek_damage"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_ShriekDamage"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_ShriekDamage"
+	"image"				"images/spellicons/bex_shriek.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"accumulate_event"
+			{
+				"event"					"damage"
+				"attack"				"bex_shriek"
+				"attacker_team"			"!team"
+				"target_team"			"!enemyteam"
+				"target_must_be_hero"	"1"
+				"storage"
+				{
+					"1"
+					{
+						"key"			"value"
+						"aggregator"	"sum"
+					}
+				}
+			}
+		}
+		"progress_stored_in"	"1"
+		"post_tests"
+		{
+			"test_shriek_damage"
+			{
+				"storage"		"1"
+				"compare"		">="
+				"amount"		"<shriek_damage>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<shriek_damage>"
+		{
+			"format"	"int"
+			"index"		"0"
+		}
+	}
+}

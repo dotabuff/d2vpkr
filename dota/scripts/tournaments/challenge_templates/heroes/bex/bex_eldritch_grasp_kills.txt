@@ -1,0 +1,63 @@
+"bex_eldritch_grasp_kills"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_EldritchGraspKills"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_EldritchGraspKills"
+	"image"				"images/spellicons/bex_eldritch_grasp.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"grasp_pull"
+			{
+				"event"					"modifier_add"
+				"modifier"				"modifier_bex_eldritch_grasp_pull"
+				"caster"				"!hero"
+				"target"				"!1"
+				"target_must_be_hero"	"1"
+				"target_team"			"!enemyteam"
+			}
+			"separator"		"10"
+			"kill_after_grasp_pull"
+			{
+				"event"					"death"
+				"target_must_be_hero"	"1"
+				"target_team"			"!enemyteam"
+				"assist_player_id"		"!playerid"
+				"storage"
+				{
+					"1"		"target"
+				}
+			}
+		}
+		"progress_stored_in"		"2"
+		"postmatch_increments"
+		{
+			"storage"
+			{
+				"2"
+				{
+					"aggregator"		"increment"
+				}
+			}
+		}
+		"post_tests"
+		{
+			"test_eldritch_grasp_kills"
+			{
+				"storage"		"2"
+				"compare"		">="
+				"amount"		"<eldritch_grasp_kills>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<eldritch_grasp_kills>"
+		{
+			"format"		"int"
+			"index"			"0"
+		}
+	}
+}

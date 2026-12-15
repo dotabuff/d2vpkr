@@ -1,0 +1,48 @@
+"bex_multi_hero_engorge"
+{
+	"desc"				"#DOTA_ChallengeDesc_Bex_MultiHeroEngorge"
+	"status_text"		"#DOTA_ChallengeStatusText_Bex_MultiHeroEngorge"
+	"image"				"images/spellicons/bex_engorge.png"
+	"requiredhero"		"bex"
+	"events"
+	{
+		"matching_type"		"linear_series"
+		"query"
+		{
+			"bex_killeater"
+			{
+				"event"					"kill_eater"
+				"caster"				"!hero"
+				"kill_eater_event"		"881"
+			}
+		}
+		"postmatch_increments"
+		{
+			"storage"
+			{
+				"1"
+				{
+					"aggregator"		"increment"
+				}
+			}
+		}
+		"progress_stored_in"	"1"
+		"post_tests"
+		{
+			"test_multi_hero_engorge"
+			{
+				"storage"		"1"
+				"compare"		">="
+				"amount"		"<multi_hero_engorge>"
+			}
+		}
+	}
+	"variables"
+	{
+		"<multi_hero_engorge>"
+		{
+			"format"		"int"
+			"index"			"0"
+		}
+	}
+}
